@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Pet Notes</title>
+</head>
+<body>
+
+<h2 th:text="'Notes for ' + ${pet.name} + ' (' + ${pet.species} + ')'"></h2>
+
+<h3>Existing Notes</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Vet</th>
+        <th>Text</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="n : ${notes}">
+        <td th:text="${n.id}"></td>
+        <td th:text="${n.vet.firstName + ' ' + n.vet.lastName}"></td>
+        <td th:text="${n.notes}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Add Note</h3>
+<form th:action="@{/ui/pets/{petId}/notes(petId=${pet.id})}"
+      th:object="${noteForm}"
+      method="post">
+
+    <label>Vet:</label>
+    <select th:field="*{vetId}" required>
+        <option value="" disabled selected>-- Select vet --</option>
+        <option th:each="v : ${vets}"
+                th:value="${v.id}"
+                th:text="${v.firstName + ' ' + v.lastName}">
+        </option>
+    </select>
+
+    <br/><br/>
+
+    <label>Text:</label>
+    <input type="text" th:field="*{text}" maxlength="200" required/>
+
+    <br/><br/>
+
+    <button type="submit">Save Note</button>
+</form>
+
+</body>
+</html>
