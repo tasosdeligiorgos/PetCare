@@ -14,9 +14,11 @@ gr\hua\dit\petcare2\core\model\Pet.class
 gr\hua\dit\petcare2\core\service\VisitsService.class
 gr\hua\dit\petcare2\core\repository\PersonRepository.class
 gr\hua\dit\petcare2\core\model\package-info.class
+gr\hua\dit\petcare2\web\ui\dto\VisitForm.class
 gr\hua\dit\petcare2\Petcare2Application.class
 gr\hua\dit\petcare2\web\ui\PetController$UpdatePetRequest.class
 gr\hua\dit\petcare2\web\ui\NotesController.class
+gr\hua\dit\petcare2\web\ui\VisitsUiController.class
 gr\hua\dit\petcare2\core\model\PersonType.class
 gr\hua\dit\petcare2\web\package-info.class
 gr\hua\dit\petcare2\web\ui\PersonController.class

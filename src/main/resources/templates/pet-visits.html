@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Pet Visits</title>
+</head>
+<body>
+
+<h2 th:text="'Visits for ' + ${pet.name} + ' (' + ${pet.species} + ')'"></h2>
+
+<h3>Existing Visits</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Vet</th>
+        <th>Start Time</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Change Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="v : ${visits}">
+        <td th:text="${v.id}"></td>
+        <td th:text="${v.vet.firstName + ' ' + v.vet.lastName}"></td>
+        <td th:text="${v.startTime}"></td>
+        <td th:text="${v.description}"></td>
+        <td th:text="${v.status}"></td>
+
+        <td>
+            <form th:action="@{/ui/pets/{petId}/visits/status/{visitId}(petId=${pet.id}, visitId=${v.id})}"
+                  method="post">
+                <select name="status">
+                    <option th:each="s : ${allStatuses}"
+                            th:value="${s}"
+                            th:text="${s}"
+                            th:selected="${s == v.status}">
+                    </option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Book New Visit</h3>
+<form th:action="@{/ui/pets/{petId}/visits(petId=${pet.id})}"
+      th:object="${visitForm}"
+      method="post">
+
+    <label>Vet:</label>
+    <select th:field="*{vetId}" required>
+        <option value="" disabled selected>-- Select vet --</option>
+        <option th:each="v : ${vets}"
+                th:value="${v.id}"
+                th:text="${v.firstName + ' ' + v.lastName}">
+        </option>
+    </select>
+
+    <br/><br/>
+
+    <label>Start time:</label>
+    <input type="datetime-local" th:field="*{startTime}" required/>
+
+    <br/><br/>
+
+    <label>Description:</label>
+    <input type="text" th:field="*{description}" maxlength="100" required/>
+
+    <br/><br/>
+
+    <button type="submit">Save Visit</button>
+</form>
+
+</body>
+</html>

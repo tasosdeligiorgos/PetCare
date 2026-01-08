@@ -4,6 +4,7 @@ import gr.hua.dit.petcare2.core.model.*;
 import gr.hua.dit.petcare2.core.repository.PersonRepository;
 import gr.hua.dit.petcare2.core.repository.PetRepository;
 import gr.hua.dit.petcare2.core.repository.VisitsRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -76,8 +77,11 @@ public class VisitsService {
     }
 
     // Ιστορικό επισκέψεων για ένα pet
+    @Transactional(readOnly = true)
     public List<Visits> getVisitsForPet(Long petId) {
         // Μπορούμε είτε να φορτώσουμε το Pet, είτε να πάμε κατευθείαν με το id.
+        Pet pet = petRepository.findById(petId).orElseThrow(() -> new RuntimeException("Pet not found"));
+
         // Εδώ πάμε κατευθείαν με το id:
         return visitsRepository.findByPet_IdOrderByStartTimeDesc(petId);
     }
@@ -92,6 +96,14 @@ public class VisitsService {
         }
 
         return visitsRepository.findByPet_Owner_IdOrderByStartTimeDesc(ownerId);
+    }
+
+    @Transactional
+    public Visits updateStatus(Long visitId, VisitStatus status) {
+        Visits v = visitsRepository.findById(visitId).orElseThrow(() -> new RuntimeException("Visit not found"));
+
+        v.setStatus(status);
+        return visitsRepository.save(v);
     }
 
 }
