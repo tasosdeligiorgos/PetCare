@@ -21,4 +21,12 @@ public interface VisitsRepository extends JpaRepository<Visits, Long> {
 
     //ιστορικό ραντεβού για owner (όλα τα pets του)
     List<Visits> findByPet_Owner_IdOrderByStartTimeDesc(Long ownerId);
+
+    List<Visits> findByVetAndStartTimeBetween(Person vet, LocalDateTime start, LocalDateTime end);
+
+    default boolean hasConflict(Person vet, LocalDateTime start) {
+        LocalDateTime from = start.minusMinutes(30);
+        LocalDateTime to   = start.plusMinutes(30);
+        return !findByVetAndStartTimeBetween(vet, from, to).isEmpty();
+    }
 }

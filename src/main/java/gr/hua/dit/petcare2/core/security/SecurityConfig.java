@@ -76,15 +76,23 @@ public class SecurityConfig {
     public SecurityFilterChain uiChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login").permitAll()
+                        .requestMatchers("/login", "/register").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
 
                         // OWNER UI
-                        .requestMatchers("/ui/owners/**", "/ui/pets/**").hasRole("OWNER")
+                        .requestMatchers("/ui/owner/**").hasRole("OWNER")
+                        .requestMatchers("/ui/owners/**").hasRole("OWNER")
 
                         // VET UI
+                        .requestMatchers("/ui/vet/**").hasRole("VET")
                         .requestMatchers("/ui/vets/**").hasRole("VET")
+
+                        // pets routes που θέλουμε να βλέπουν OWNER + VET (π.χ. notes)
+                        .requestMatchers("/ui/pets/*/notes/**").hasAnyRole("OWNER", "VET")
+
+                        // visits booking page μόνο OWNER
+                        .requestMatchers("/ui/pets/*/visits/**").hasRole("OWNER")
 
                         // ό,τι άλλο UI έχεις
                         .anyRequest().authenticated()

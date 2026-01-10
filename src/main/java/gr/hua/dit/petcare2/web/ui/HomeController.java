@@ -20,13 +20,14 @@ public class HomeController {
     public String home(Authentication auth) {
         Person p = personRepository.findByUsername(auth.getName()).orElseThrow();
 
-        if (p.getPersonType() == PersonType.OWNER) {
-            return "redirect:/ui/owners/" + p.getId() + "/pets";
+        if (p.getPersonType() == PersonType.VET) {
+            return "redirect:/ui/vet";
         }
 
-        if (p.getPersonType() == PersonType.VET) {
-            return "redirect:/ui/vets/" + p.getId() + "/visits";
+        if (p.getPersonType() == PersonType.OWNER) {
+            return "redirect:/ui/owner";
         }
+
 
         return "redirect:/login";
     }

@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -46,8 +47,9 @@ public class VisitsService {
         //Ελεγχος επικαλυψεις των ραντεβου σε περιπτωηση που ο vet εχει κιαλλο ραντεβου την ιδια ωρα
         boolean vetBusy = visitsRepository.existsByVetAndStartTime(vet, startTime);
 
-        if (vetBusy) {
-            throw new RuntimeException("Vet is already busy");
+        //Conflict check: κανένα άλλο visit του vet σε ±30'
+        if (visitsRepository.hasConflict(vet, startTime)) {
+            throw new IllegalStateException("This vet is not available within 30 minutes of the selected time.");
         }
 
         //Μας δινει την λιστα με τα ραντεβου ενος ζωο απο το πιο προσφατο
@@ -143,5 +145,18 @@ public class VisitsService {
         v.setStatus(status);
         return visitsRepository.save(v);
     }
+
+    @Transactional(readOnly = true)
+    public List<Visits> getTodayVisitsForVet(Long vetId) {
+        Person vet = personRepository.findById(vetId)
+                .orElseThrow(() -> new RuntimeException("Vet not found"));
+
+        LocalDate today = LocalDate.now();
+        LocalDateTime start = today.atStartOfDay();
+        LocalDateTime end = today.plusDays(1).atStartOfDay();
+
+        return visitsRepository.findByVetAndStartTimeBetween(vet, start, end);
+    }
+
 
 }

@@ -65,34 +65,6 @@ public class PetUiController {
         return "pets"; // templates/pets.html
     }
 
-    // Δημιουργία νέου pet
-    @PostMapping
-    public String createPet(@PathVariable("ownerId") Long ownerId,
-                            Authentication auth,
-                            @Valid @ModelAttribute("petForm") PetForm petForm,
-                            BindingResult bindingResult,
-                            Model model) {
-
-        Person owner = requireLoggedOwner(auth, ownerId);
-
-        if (bindingResult.hasErrors()) {
-            List<Pet> pets = petService.getPetsByOwner(ownerId);
-            model.addAttribute("owner", owner);
-            model.addAttribute("pets", pets);
-            return "pets";
-        }
-
-        Pet pet = new Pet();
-        pet.setName(petForm.getName());
-        pet.setSpecies(petForm.getSpecies());
-        pet.setBreed(petForm.getBreed());
-        pet.setAge(petForm.getAge());
-
-        petService.createPet(ownerId, pet);
-
-        return "redirect:/ui/owners/" + ownerId + "/pets";
-    }
-
     // DTO για τη φόρμα (μόνο για UI)
     public static class PetForm {
         @NotBlank private String name;

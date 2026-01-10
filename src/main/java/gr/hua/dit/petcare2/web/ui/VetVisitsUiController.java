@@ -63,4 +63,16 @@ public class VetVisitsUiController {
 
         return "redirect:/ui/vets/" + vetId + "/visits";
     }
+
+    @GetMapping("/today")
+    public String myVisitsToday(@PathVariable Long vetId, Authentication auth, Model model) {
+        Person vet = requireLoggedVet(auth, vetId);
+
+        model.addAttribute("vet", vet);
+        model.addAttribute("visits", visitsService.getTodayVisitsForVet(vetId));
+        model.addAttribute("allStatuses", VisitStatus.values());
+
+        return "vet-visits";
+    }
+
 }
