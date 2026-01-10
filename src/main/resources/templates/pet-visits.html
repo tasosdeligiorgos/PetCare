@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8"/>
+    <meta charset="UTF-8" />
     <title>Pet Visits</title>
 </head>
 <body>
@@ -20,6 +20,7 @@
         <th>Change Status</th>
     </tr>
     </thead>
+
     <tbody>
     <tr th:each="v : ${visits}">
         <td th:text="${v.id}"></td>
@@ -29,17 +30,33 @@
         <td th:text="${v.status}"></td>
 
         <td>
-            <form th:action="@{/ui/pets/{petId}/visits/status/{visitId}(petId=${pet.id}, visitId=${v.id})}"
-                  method="post">
-                <select name="status">
-                    <option th:each="s : ${allStatuses}"
-                            th:value="${s}"
-                            th:text="${s}"
-                            th:selected="${s == v.status}">
-                    </option>
-                </select>
-                <button type="submit">Update</button>
-            </form>
+            <div th:if="${v.status != T(gr.hua.dit.petcare2.core.model.VisitStatus).COMPLETED
+               and v.status != T(gr.hua.dit.petcare2.core.model.VisitStatus).CANCELLED}">
+
+                <form th:action="@{/ui/pets/{petId}/visits/status/{visitId}(petId=${pet.id}, visitId=${v.id})}"
+                      method="post" class="d-inline">
+                    <select name="status" class="form-select form-select-sm d-inline w-auto">
+                        <option th:each="s : ${allStatuses}"
+                                th:value="${s}"
+                                th:text="${s}"
+                                th:selected="${s == v.status}">
+                        </option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                </form>
+
+                <form th:action="@{/ui/pets/{petId}/visits/status/{visitId}(petId=${pet.id}, visitId=${v.id})}"
+                      method="post" class="d-inline ms-1">
+                    <input type="hidden" name="status" value="CANCELLED"/>
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                </form>
+
+            </div>
+
+            <span th:if="${v.status == T(gr.hua.dit.petcare2.core.model.VisitStatus).COMPLETED
+               or v.status == T(gr.hua.dit.petcare2.core.model.VisitStatus).CANCELLED}">
+            —
+            </span>
         </td>
     </tr>
     </tbody>
@@ -62,12 +79,12 @@
     <br/><br/>
 
     <label>Start time:</label>
-    <input type="datetime-local" th:field="*{startTime}" required/>
+    <input type="datetime-local" th:field="*{startTime}" required />
 
     <br/><br/>
 
     <label>Description:</label>
-    <input type="text" th:field="*{description}" maxlength="100" required/>
+    <input type="text" th:field="*{description}" maxlength="100" required />
 
     <br/><br/>
 

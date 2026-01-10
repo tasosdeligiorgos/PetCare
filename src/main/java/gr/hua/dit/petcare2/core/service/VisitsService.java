@@ -98,9 +98,47 @@ public class VisitsService {
         return visitsRepository.findByPet_Owner_IdOrderByStartTimeDesc(ownerId);
     }
 
+    @Transactional(readOnly = true)
+    public List<Visits> getVisitsForVet(Long vetId) {
+        Person vet = personRepository.findById(vetId)
+                .orElseThrow(() -> new RuntimeException("Vet not found"));
+
+        if (vet.getPersonType() != PersonType.VET) {
+            throw new RuntimeException("Person is not a vet");
+        }
+
+        return visitsRepository.findByVet(vet);
+    }
+
+
     @Transactional
     public Visits updateStatus(Long visitId, VisitStatus status) {
         Visits v = visitsRepository.findById(visitId).orElseThrow(() -> new RuntimeException("Visit not found"));
+
+        if (v.getStatus() == VisitStatus.COMPLETED ||
+                v.getStatus() == VisitStatus.CANCELLED) {
+            throw new RuntimeException("Cannot change completed or cancelled visit");
+        }
+
+        v.setStatus(status);
+        return visitsRepository.save(v);
+    }
+
+    @Transactional
+    public Visits updateStatusAsVet(String username, Long visitId, VisitStatus status) {
+        Person vet = personRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (vet.getPersonType() != PersonType.VET) {
+            throw new RuntimeException("Not a vet");
+        }
+
+        Visits v = visitsRepository.findById(visitId)
+                .orElseThrow(() -> new RuntimeException("Visit not found"));
+
+        if (v.getVet() == null || v.getVet().getId() != vet.getId()) {
+            throw new RuntimeException("You can update only your own visits");
+        }
 
         v.setStatus(status);
         return visitsRepository.save(v);

@@ -35,9 +35,23 @@ public class TestController {
         person.setEmail("Example@gmail.gr");
         person.setPassword("password");
         person.setUsername("username");
-        person.setPersonType(PersonType.VET);
+        person.setPersonType(PersonType.OWNER);
 
         person = this.personRepository.save(person);
+
+        Person person1 = new Person();
+        person1.setId(null);//auto generated
+        person1.setFirstName("FirstName");
+        person1.setLastName("LastName");
+        person1.setAddress("Address");
+        person1.setPhoneNumber("1234567890");
+        person1.setEmail("Example@gmail.gr");
+        person1.setPassword("password");
+        person1.setUsername("username");
+        person1.setPersonType(PersonType.VET);
+
+        person = this.personRepository.save(person);
+        person1 = this.personRepository.save(person1);
 
         Pet pet = new Pet();
         pet.setId(null);
@@ -54,7 +68,8 @@ public class TestController {
 
 
 
-        return person.toString();
+        return person.toString() + person1.toString();
+
 
     }
 }

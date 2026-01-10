@@ -48,12 +48,5 @@ public class VisitsUiController {
         return "redirect:/ui/pets/" + petId + "/visits";
     }
 
-    // Προαιρετικό: αλλαγή status από UI
-    @PostMapping("/status/{visitId}")
-    public String changeStatus(@PathVariable Long petId,
-                               @PathVariable Long visitId,
-                               @RequestParam("status") VisitStatus status) {
-        visitsService.updateStatus(visitId, status);
-        return "redirect:/ui/pets/" + petId + "/visits";
-    }
+
 }

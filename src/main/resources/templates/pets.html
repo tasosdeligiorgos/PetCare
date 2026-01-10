@@ -22,6 +22,7 @@
             <th>Species</th>
             <th>Breed</th>
             <th>Age</th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -31,6 +32,24 @@
             <td th:text="${pet.species}"></td>
             <td th:text="${pet.breed}"></td>
             <td th:text="${pet.age}"></td>
+
+            <td>
+                <a class="btn btn-sm btn-outline-primary mb-3"
+                   th:href="@{|/ui/owners/${owner.id}/visits|}">
+                    All Visits (Owner)
+                </a>
+
+                <a class="btn btn-sm btn-outline-primary"
+                   th:href="@{/ui/pets/{petId}/visits(petId=${pet.id})}">
+                    Visits
+                </a>
+
+                <a class="btn btn-sm btn-outline-secondary ms-2"
+                   th:href="@{/ui/pets/{petId}/notes(petId=${pet.id})}">
+                    Notes
+                </a>
+            </td>
+
         </tr>
         </tbody>
     </table>
