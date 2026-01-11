@@ -34,6 +34,11 @@
         ❌ This vet is not available within 30 minutes of that time. Please choose another slot.
     </div>
 
+    <div class="alert alert-danger" th:if="${param.past}">
+        ❌ You cannot book a visit in the past.
+    </div>
+
+
 
     <!-- Existing Visits -->
     <h3>Existing Visits</h3>

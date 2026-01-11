@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -32,6 +33,13 @@ public class VisitsService {
 
         //Βρισκω τον κτηνιατρο
         Person vet = personRepository.findById(vetId).orElseThrow(()-> new RuntimeException("Vet not found"));
+
+
+        if (startTime.isBefore(LocalDateTime.now())) {
+            throw new IllegalStateException("You cannot book a visit in the past.");
+        }
+
+
 
 
         //Δεν μπορεις να κλεισεις ραντεβου για με Owner για vet.....
@@ -115,11 +123,12 @@ public class VisitsService {
 
     @Transactional
     public Visits updateStatus(Long visitId, VisitStatus status) {
-        Visits v = visitsRepository.findById(visitId).orElseThrow(() -> new RuntimeException("Visit not found"));
+        Visits v = visitsRepository.findById(visitId)
+                .orElseThrow(() -> new RuntimeException("Visit not found"));
 
-        if (v.getStatus() == VisitStatus.COMPLETED ||
-                v.getStatus() == VisitStatus.CANCELLED) {
-            throw new RuntimeException("Cannot change completed or cancelled visit");
+        // μην αλλάζει αν είναι ήδη τελειωμένο
+        if (v.getStatus() == VisitStatus.COMPLETED || v.getStatus() == VisitStatus.CANCELLED) {
+            throw new IllegalStateException("Cannot change status of a completed/cancelled visit.");
         }
 
         v.setStatus(status);

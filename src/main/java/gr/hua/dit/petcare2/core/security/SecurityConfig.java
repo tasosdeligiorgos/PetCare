@@ -13,7 +13,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
@@ -34,37 +33,47 @@ public class SecurityConfig {
     public SecurityFilterChain apiChain(HttpSecurity http) throws Exception {
 
         JwtGrantedAuthoritiesConverter gac = new JwtGrantedAuthoritiesConverter();
-        gac.setAuthorityPrefix("");              // επειδή στο token γράφεις ήδη ROLE_OWNER / ROLE_VET
-        gac.setAuthoritiesClaimName("scope");    // claim που βάζεις στο JWT
+        gac.setAuthorityPrefix("");              // ROLE_OWNER / ROLE_VET
+        gac.setAuthoritiesClaimName("scope");    // claim στο JWT
 
         JwtAuthenticationConverter jac = new JwtAuthenticationConverter();
         jac.setJwtGrantedAuthoritiesConverter(gac);
 
-        http.securityMatcher("/api/**")
+        http
+                .securityMatcher("/api/**")
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
 
                         // Pets
-                        .requestMatchers(HttpMethod.GET, "/api/pets/**", "/api/owners/*/pets").hasAnyRole("OWNER", "VET")
-                        .requestMatchers(HttpMethod.POST, "/api/owners/*/pets").hasRole("OWNER")
-                        .requestMatchers(HttpMethod.PUT, "/api/pets/**").hasRole("OWNER")
-                        .requestMatchers(HttpMethod.DELETE, "/api/pets/**").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/pets/**", "/api/owners/*/pets")
+                        .hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.POST, "/api/owners/*/pets")
+                        .hasRole("OWNER")
+                        .requestMatchers(HttpMethod.PUT, "/api/pets/**")
+                        .hasRole("OWNER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/pets/**")
+                        .hasRole("OWNER")
 
                         // Visits
-                        .requestMatchers(HttpMethod.GET, "/api/pets/*/visits", "/api/owners/*/visits").hasAnyRole("OWNER", "VET")
-                        .requestMatchers(HttpMethod.POST, "/api/pets/*/visits").hasRole("OWNER")
-                        .requestMatchers(HttpMethod.PATCH, "/api/visits/*/status").hasRole("VET")
+                        .requestMatchers(HttpMethod.GET, "/api/pets/*/visits", "/api/owners/*/visits")
+                        .hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.POST, "/api/pets/*/visits")
+                        .hasRole("OWNER")
+                        .requestMatchers(HttpMethod.PATCH, "/api/visits/*/status")
+                        .hasRole("VET")
 
                         // Notes
-                        .requestMatchers(HttpMethod.GET, "/api/pets/*/notes").hasAnyRole("OWNER", "VET")
-                        .requestMatchers(HttpMethod.POST, "/api/pets/*/notes").hasRole("VET")
+                        .requestMatchers(HttpMethod.GET, "/api/pets/*/notes")
+                        .hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.POST, "/api/pets/*/notes")
+                        .hasRole("VET")
 
                         .anyRequest().authenticated()
                 )
-                .oauth2ResourceServer(oauth -> oauth
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jac))
+                .oauth2ResourceServer(oauth ->
+                        oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jac))
                 );
 
         return http.build();
@@ -74,6 +83,7 @@ public class SecurityConfig {
     @Bean
     @Order(2)
     public SecurityFilterChain uiChain(HttpSecurity http) throws Exception {
+
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register").permitAll()
@@ -88,23 +98,29 @@ public class SecurityConfig {
                         .requestMatchers("/ui/vet/**").hasRole("VET")
                         .requestMatchers("/ui/vets/**").hasRole("VET")
 
-                        // pets routes που θέλουμε να βλέπουν OWNER + VET (π.χ. notes)
-                        .requestMatchers("/ui/pets/*/notes/**").hasAnyRole("OWNER", "VET")
+                        // ✅ External Service (μόνο VET)
+                        .requestMatchers("/ui/external/**").hasRole("VET")
 
-                        // visits booking page μόνο OWNER
-                        .requestMatchers("/ui/pets/*/visits/**").hasRole("OWNER")
+                        // Notes: OWNER + VET
+                        .requestMatchers("/ui/pets/*/notes/**")
+                        .hasAnyRole("OWNER", "VET")
 
-                        // ό,τι άλλο UI έχεις
+                        // Visits booking: μόνο OWNER
+                        .requestMatchers("/ui/pets/*/visits/**")
+                        .hasRole("OWNER")
+
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/ui", true)  // HomeController κάνει redirect ανά ρόλο
+                        .defaultSuccessUrl("/ui", true)
                         .permitAll()
                 )
-                .logout(logout -> logout.logoutSuccessUrl("/login?logout"));
+                .logout(logout ->
+                        logout.logoutSuccessUrl("/login?logout")
+                );
 
-        // H2 console frames + CSRF exception
+        // H2 console
         http.headers(h -> h.frameOptions(f -> f.sameOrigin()));
         http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
 
@@ -118,19 +134,29 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(@Value("${security.jwt.secret}") String secret) {
-        var key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+    public JwtDecoder jwtDecoder(
+            @Value("${security.jwt.secret}") String secret) {
+        var key = new SecretKeySpec(
+                secret.getBytes(StandardCharsets.UTF_8),
+                "HmacSHA256"
+        );
         return NimbusJwtDecoder.withSecretKey(key).build();
     }
 
     @Bean
-    public JwtEncoder jwtEncoder(@Value("${security.jwt.secret}") String secret) {
-        var key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+    public JwtEncoder jwtEncoder(
+            @Value("${security.jwt.secret}") String secret) {
+        var key = new SecretKeySpec(
+                secret.getBytes(StandardCharsets.UTF_8),
+                "HmacSHA256"
+        );
         return new NimbusJwtEncoder(new ImmutableSecret<>(key));
     }
 }
+

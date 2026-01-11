@@ -3,6 +3,7 @@ package gr.hua.dit.petcare2.web.ui;
 import gr.hua.dit.petcare2.core.model.Person;
 import gr.hua.dit.petcare2.core.model.PersonType;
 import gr.hua.dit.petcare2.core.model.Pet;
+import gr.hua.dit.petcare2.core.model.VisitStatus;
 import gr.hua.dit.petcare2.core.repository.PersonRepository;
 import gr.hua.dit.petcare2.core.repository.PetRepository;
 import gr.hua.dit.petcare2.core.service.VisitsService;
@@ -67,19 +68,33 @@ public class VisitsUiController {
 
     @PostMapping
     public String create(@PathVariable Long petId,
-                         Authentication auth,
                          @ModelAttribute("visitForm") VisitForm form) {
 
-        Person owner = requireLoggedOwner(auth);
-        requirePetOfOwner(petId, owner);
-
         LocalDateTime start = LocalDateTime.parse(form.getStartTime());
+
         try {
             visitsService.createVisits(petId, form.getVetId(), start, form.getDescription());
             return "redirect:/ui/pets/" + petId + "/visits?booked";
         } catch (IllegalStateException ex) {
+
+            String msg = ex.getMessage() == null ? "" : ex.getMessage().toLowerCase();
+
+            if (msg.contains("past")) {
+                return "redirect:/ui/pets/" + petId + "/visits?past";
+            }
+
             return "redirect:/ui/pets/" + petId + "/visits?slotTaken";
         }
-
     }
+    @PostMapping("/{visitId}/status")
+    public String changeStatus(@PathVariable Long vetId,
+                               @PathVariable Long visitId,
+                               @RequestParam("status") VisitStatus status,
+                               Authentication auth) {
+
+        visitsService.updateStatusAsVet(auth.getName(), visitId, status);
+        return "redirect:/ui/vets/" + vetId + "/visits";
+    }
+
+
 }
