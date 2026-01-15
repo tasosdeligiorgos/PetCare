@@ -27,15 +27,15 @@
     </div>
 
     <div class="alert alert-success" th:if="${param.booked}">
-        ✅ Visit booked successfully!
+        Visit booked successfully!
     </div>
 
     <div class="alert alert-danger" th:if="${param.slotTaken}">
-        ❌ This vet is not available within 30 minutes of that time. Please choose another slot.
+        This vet is not available within 30 minutes of that time. Please choose another slot.
     </div>
 
     <div class="alert alert-danger" th:if="${param.past}">
-        ❌ You cannot book a visit in the past.
+        You cannot book a visit in the past.
     </div>
 
 

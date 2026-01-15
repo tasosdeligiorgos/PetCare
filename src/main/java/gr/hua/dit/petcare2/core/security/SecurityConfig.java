@@ -70,6 +70,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/pets/*/notes")
                         .hasRole("VET")
 
+                        //.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth ->
@@ -90,6 +92,14 @@ public class SecurityConfig {
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
 
+                        .requestMatchers(
+                                "/v3/api-docs",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/swagger-ui/index.html"
+                        ).permitAll()
+
                         // OWNER UI
                         .requestMatchers("/ui/owner/**").hasRole("OWNER")
                         .requestMatchers("/ui/owners/**").hasRole("OWNER")
@@ -98,7 +108,7 @@ public class SecurityConfig {
                         .requestMatchers("/ui/vet/**").hasRole("VET")
                         .requestMatchers("/ui/vets/**").hasRole("VET")
 
-                        // ✅ External Service (μόνο VET)
+                        //External Service (μόνο VET)
                         .requestMatchers("/ui/external/**").hasRole("VET")
 
                         // Notes: OWNER + VET
@@ -113,8 +123,7 @@ public class SecurityConfig {
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/ui", true)
-                        .permitAll()
+                        .defaultSuccessUrl("/ui", true).permitAll()
                 )
                 .logout(logout ->
                         logout.logoutSuccessUrl("/login?logout")

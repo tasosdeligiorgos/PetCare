@@ -14,7 +14,6 @@ gr\hua\dit\petcare2\web\rest\dto\UpdateVisitStatusRequest.class
 gr\hua\dit\petcare2\core\repository\PersonRepository.class
 gr\hua\dit\petcare2\core\model\package-info.class
 gr\hua\dit\petcare2\web\ui\RegisterController$RegisterForm.class
-gr\hua\dit\petcare2\web\ui\PetController$UpdatePetRequest.class
 gr\hua\dit\petcare2\web\ui\NotesController.class
 gr\hua\dit\petcare2\web\ui\VetDashboardController.class
 gr\hua\dit\petcare2\web\ui\VisitsUiController.class
@@ -36,15 +35,14 @@ gr\hua\dit\petcare2\core\package-info.class
 gr\hua\dit\petcare2\web\rest\AuthRestController.class
 gr\hua\dit\petcare2\web\ui\OwnerPetCreateController$PetForm.class
 gr\hua\dit\petcare2\core\security\CustomUserDetailsService.class
-gr\hua\dit\petcare2\web\ui\PetController$CreatePetRequest.class
 gr\hua\dit\petcare2\web\ui\PetUiController$PetForm.class
 gr\hua\dit\petcare2\web\ui\NotesController$CreateNoteRequest.class
 gr\hua\dit\petcare2\web\ui\PetUiController.class
-gr\hua\dit\petcare2\web\ui\PetController.class
 gr\hua\dit\petcare2\core\service\VisitsService.class
 gr\hua\dit\petcare2\web\rest\PetsRestController.class
 gr\hua\dit\petcare2\web\rest\NotesRestController.class
 gr\hua\dit\petcare2\web\external\dto\CatFactResponse.class
+gr\hua\dit\petcare2\core\config\OpenApiConfig.class
 gr\hua\dit\petcare2\web\ui\dto\VisitForm.class
 gr\hua\dit\petcare2\web\external\package-info.class
 gr\hua\dit\petcare2\web\rest\dto\CreateVisitRequest.class
@@ -66,3 +64,4 @@ gr\hua\dit\petcare2\web\ui\VisitsController.class
 gr\hua\dit\petcare2\core\repository\package-info.class
 gr\hua\dit\petcare2\core\model\Notes.class
 gr\hua\dit\petcare2\web\ui\OwnerVisitsUiController.class
+gr\hua\dit\petcare2\web\rest\dto\LoginRequest.class
