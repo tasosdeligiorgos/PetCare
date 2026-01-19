@@ -2,7 +2,9 @@ package gr.hua.dit.petcare2.core.config;
 
 import gr.hua.dit.petcare2.core.model.Person;
 import gr.hua.dit.petcare2.core.model.PersonType;
+import gr.hua.dit.petcare2.core.model.Pet;
 import gr.hua.dit.petcare2.core.repository.PersonRepository;
+import gr.hua.dit.petcare2.core.repository.PetRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,10 +15,9 @@ public class DataInitializer {
 
     @Bean
     CommandLineRunner initUsers(PersonRepository personRepository,
-                                PasswordEncoder passwordEncoder) {
+                                PasswordEncoder passwordEncoder, PetRepository petRepository) {
         return args -> {
 
-            // Αν έχεις ddl-auto=create-drop, κάθε run αδειάζει -> άρα θα ξαναμπαίνουν.
             if (personRepository.count() > 0) return;
 
             // OWNER user
@@ -41,12 +42,25 @@ public class DataInitializer {
             vet.setAddress("Athens");
             vet.setPersonType(PersonType.VET);
 
+
             personRepository.save(owner);
             personRepository.save(vet);
 
-            System.out.println("✅ Default users created:");
+            Pet pet = new Pet();
+            pet.setName("Buddy");
+            pet.setSpecies("Dog");
+            pet.setBreed("Golden Retriever");
+            pet.setAge(3);
+            pet.setOwner(owner);
+            pet.setActive(true);
+
+            petRepository.save(pet);
+
+            System.out.println("Default users created:");
             System.out.println("OWNER -> owner1 / 1234");
             System.out.println("VET   -> vet1 / 1234");
+            System.out.println("Pet created for owner1: Buddy");
+
         };
     }
 }

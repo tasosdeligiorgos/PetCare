@@ -1,5 +1,6 @@
 package gr.hua.dit.petcare2.core.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 
@@ -25,6 +26,7 @@ public class Person {
     private String username;
 
     @Column(name = "password", nullable = false, length = 255)
+    @JsonIgnore
     private String password;
 
     @Column(name = "phone_number", nullable = false, length = 20)

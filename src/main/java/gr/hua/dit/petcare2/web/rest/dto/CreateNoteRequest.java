@@ -1,6 +1,8 @@
 package gr.hua.dit.petcare2.web.rest.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class CreateNoteRequest {
-    public Long vetId;
+    @NotBlank
     public String text;
 }

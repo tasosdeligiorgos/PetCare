@@ -44,7 +44,7 @@ public class NotesUiController {
             }
         }
 
-        // VET: επιτρέπεται να βλέπει (εδώ το αφήνουμε γενικά)
+        // VET: επιτρέπεται να βλέπει
         if (logged.getPersonType() != PersonType.OWNER && logged.getPersonType() != PersonType.VET) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed");
         }
@@ -83,6 +83,6 @@ public class NotesUiController {
         // Δεν παίρνουμε vetId από τη φόρμα (ασφάλεια). Ο vet είναι ο logged-in.
         notesService.addNote(logged.getId(), petId, form.getText());
 
-        return "redirect:/ui/pets/" + petId + "/notes";
+        return "redirect:/ui/vet?noteSaved";
     }
 }

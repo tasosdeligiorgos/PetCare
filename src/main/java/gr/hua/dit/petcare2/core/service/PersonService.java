@@ -27,10 +27,6 @@ public class PersonService {
         }
 
 
-        // Εδώ αργότερα μπορουμε να βάλουμε hash password (BCrypt κλπ)
-        // person.setPassword(passwordEncoder.encode(person.getPassword()));
-        //---------------------------------------------------------------------
-
         return personRepository.save(person);
 
     }

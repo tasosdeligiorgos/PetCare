@@ -2,38 +2,51 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Owner Dashboard</title>
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body class="p-4">
-<div class="container" style="max-width: 720px;">
+
+<body>
+<div class="container page">
+
+    <!-- Navbar -->
     <div th:replace="fragments/navbar :: navbar"></div>
 
-    <h2 th:text="'Welcome, ' + ${owner.firstName} + ' ' + ${owner.lastName}"></h2>
-    <hr/>
+    <!-- Header -->
+    <div class="header-row">
+        <div>
+            <h1 class="h1"
+                th:text="'Welcome, ' + ${owner.firstName} + ' ' + ${owner.lastName}">
+                Welcome, Owner
+            </h1>
+            <p class="sub">Owner dashboard</p>
+        </div>
+    </div>
 
+    <!-- Alerts -->
     <div class="alert alert-success" th:if="${param.petCreated}">
         Pet created successfully!
     </div>
 
-    <div class="d-grid gap-2">
-        <!-- My Pets -->
-        <a class="btn btn-primary"
-           th:href="@{/ui/owners/{ownerId}/pets(ownerId=${owner.id})}">
-            My Pets
-        </a>
+    <!-- Content (no buttons; navigation via navbar) -->
+    <div class="grid grid-2">
+        <section class="card">
+            <p class="card-title-sm">My Pets</p>
+            <p class="card-value">View and manage your pets from the navigation bar.</p>
+            <p class="sub" style="margin:10px 0 0;">
+                Tip: Use <b>Pets</b> to see your list, and <b>Add Pet</b> to register a new one.
+            </p>
+        </section>
 
-        <a class="btn btn-outline-primary" th:href="@{/ui/owner/pets/new}">
-            Add Pet
-        </a>
-
-
-        <!-- Logout: ΚΑΝΟΝΙΚΑ είναι POST -->
-        <form th:action="@{/logout}" method="post" class="mt-2">
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-            <button class="btn btn-danger w-100" type="submit">Logout</button>
-        </form>
+        <section class="card">
+            <p class="card-title-sm">Visits & Notes</p>
+            <p class="card-value">Book visits and review notes from each pet’s page.</p>
+            <p class="sub" style="margin:10px 0 0;">
+                Tip: Open a pet → go to <b>Visits</b> or <b>Notes</b>.
+            </p>
+        </section>
     </div>
 
 </div>

@@ -17,33 +17,33 @@ public class PetsRestController {
         this.petService = petService;
     }
 
-    // GET /api/owners/{ownerId}/pets
-    @GetMapping("/owners/{ownerId}/pets")
+    //GET /api/owners/{ownerId}/pets
+    @GetMapping("/owners/{ownerId}")
     public List<Pet> listPets(@PathVariable Long ownerId) {
         return petService.getPetsByOwner(ownerId);
     }
 
-    // POST /api/owners/{ownerId}/pets
-    @PostMapping("/owners/{ownerId}/pets")
+    //POST /api/owners/{ownerId}/pets
+    @PostMapping("/owners/{ownerId}")
     @ResponseStatus(HttpStatus.CREATED)
     public Pet createPet(@PathVariable Long ownerId, @RequestBody Pet pet) {
         return petService.createPet(ownerId, pet);
     }
 
-    // (optional) GET /api/pets/{petId}
-    @GetMapping("/pets/{petId}")
+    //GET /api/pets/{petId}
+    @GetMapping("/{petId}")
     public Pet getPet(@PathVariable Long petId) {
         return petService.getPetById(petId);
     }
 
-    // (optional) PUT /api/pets/{petId}
-    @PutMapping("/pets/{petId}")
+    //PUT /api/pets/{petId}
+    @PutMapping("/{petId}")
     public Pet updatePet(@PathVariable Long petId, @RequestBody Pet pet) {
         return petService.updatePet(petId, pet);
     }
 
-    // (optional) DELETE /api/pets/{petId}
-    @DeleteMapping("/pets/{petId}")
+    //DELETE /api/pets/{petId}
+    @DeleteMapping("/{petId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletePet(@PathVariable Long petId) {
         petService.deletePet(petId);

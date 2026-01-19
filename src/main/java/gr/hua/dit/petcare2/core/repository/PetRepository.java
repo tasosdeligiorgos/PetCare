@@ -12,4 +12,7 @@ public interface PetRepository extends JpaRepository<Pet, Long> {
     List<Pet> findByOwner_Id(Long ownerId);
 
     List<Pet> findByOwner(Person owner);
+
+    List<Pet> findByOwnerIdAndActiveTrue(Long ownerId);
+
 }

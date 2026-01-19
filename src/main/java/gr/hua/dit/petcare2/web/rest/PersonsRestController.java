@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/persons")
 public class PersonsRestController {
 
     private final PersonRepository personRepository;
@@ -18,8 +18,15 @@ public class PersonsRestController {
     }
 
     // GET /api/persons?type=VET  ή type=OWNER
-    @GetMapping("/persons")
+    @GetMapping
     public List<Person> listByType(@RequestParam("type") PersonType type) {
         return personRepository.findByPersonType(type);
     }
+
+    @GetMapping("/vets")
+    public List<Person> vets() { return personRepository.findByPersonType(PersonType.VET); }
+
+    @GetMapping("/owners")
+    public List<Person> owners() { return personRepository.findByPersonType(PersonType.OWNER); }
+
 }

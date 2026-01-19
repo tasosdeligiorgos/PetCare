@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/ui/owner/pets")
@@ -66,9 +67,17 @@ public class OwnerPetCreateController {
 
         petService.createPet(owner.getId(), pet);
 
-        // επιστροφή στις 3 επιλογές (dashboard) + success flag
         return "redirect:/ui/owner?petCreated";
     }
+
+    @PostMapping("/{petId}/delete")
+    public String deletePet(Authentication auth, @PathVariable Long petId, RedirectAttributes ra) {
+        Person owner = requireLoggedOwner(auth);
+        petService.deletePet(petId);
+        ra.addFlashAttribute("petDeletedMsg", "Pet archived successfully.");
+        return "redirect:/ui/owner/pets";
+    }
+
 
     public static class PetForm {
         @NotBlank private String name;

@@ -26,6 +26,12 @@ public class Pet {
     @JoinColumn(name = "owner_id", nullable = false)
     private Person owner;
 
+    private boolean active = true;
+
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+
     public Person getOwner() {
         return owner;
     }

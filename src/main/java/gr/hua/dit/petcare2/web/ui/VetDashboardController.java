@@ -21,14 +21,14 @@ public class VetDashboardController {
 
     @GetMapping("/ui/vet")
     public String vetDashboard(Authentication auth, Model model) {
-        Person vet = personRepository.findByUsername(auth.getName())
+        Person loggedVetPerson = personRepository.findByUsername(auth.getName())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found"));
 
-        if (vet.getPersonType() != PersonType.VET) {
+        if (loggedVetPerson.getPersonType() != PersonType.VET) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not a VET");
         }
 
-        model.addAttribute("vet", vet);
+        model.addAttribute("vet", loggedVetPerson);
         return "vet-dashboard";
     }
 }

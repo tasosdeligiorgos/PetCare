@@ -1,23 +1,64 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>External Service Demo</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>External Service</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body class="p-4">
-<div class="container">
-    <div th:replace="fragments/navbar :: navbar"></div>
 
-    <h2>External REST Service (Cat Fact)</h2>
-    <hr/>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
 
-    <div class="alert alert-info">
-        <strong>Fact:</strong> <span th:text="${fact}"></span>
+<div class="container page">
+    <div class="header-row">
+        <div>
+            <h1 class="h1">External Service</h1>
+            <p class="sub">Vet tools • CatFact demo integration.</p>
+        </div>
     </div>
 
-    <a class="btn btn-outline-primary" th:href="@{/ui/external/catfact}">Refresh</a>
-    <a class="btn btn-outline-secondary ms-2" th:href="@{/ui}">Back</a>
+    <div class="grid grid-2">
+        <!-- Main card -->
+        <section class="card">
+            <p class="card-title-sm">Cat Fact</p>
+
+            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+            <div th:if="${fact}" class="quote-box" style="margin-top:12px;">
+                <span th:text="${fact}">Fact goes here…</span>
+            </div>
+
+            <div class="sub" style="margin-top:10px;">
+                Tip: Use this page to demonstrate an external API call inside the PetCare UI.
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+                <a class="btn btn-outline" style="width:auto; padding:8px 12px;"
+                   th:href="@{/ui/external/catfact}">
+                    Get another
+                </a>
+            </div>
+        </section>
+
+        <!-- Side card -->
+        <section class="card">
+            <p class="card-title-sm">Info</p>
+
+            <div class="sub" style="margin-top:10px;">
+                This section is visible only to <b>VET</b> users.
+            </div>
+
+            <div class="sub" style="margin-top:10px;">
+                If the service is down, you’ll see a friendly error message (no crash).
+            </div>
+
+        </section>
+    </div>
+
+    <div class="sub" style="margin-top:18px; text-align:center;">
+        Tip: Use the <b>navigation bar</b> to return to Visits or Dashboard.
+    </div>
 </div>
 </body>
 </html>

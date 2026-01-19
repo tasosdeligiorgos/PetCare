@@ -47,7 +47,7 @@ public class PetService {
 
     //ολα τα pets ενος owner
     public List<Pet> getPetsByOwner(Long ownerId) {
-        return petRepository.findByOwner_Id(ownerId);
+        return petRepository.findByOwnerIdAndActiveTrue(ownerId);
     }
 
     // Ενημέρωση στοιχείων pet
@@ -64,11 +64,10 @@ public class PetService {
     }
 
     // Διαγραφή pet
-    @Transactional
     public void deletePet(Long petId) {
-        if (!petRepository.existsById(petId)) {
-            throw new RuntimeException("Pet not found");
-        }
-        petRepository.deleteById(petId);
+        Pet p = petRepository.findById(petId).orElseThrow();
+        p.setActive(false);
+        petRepository.save(p);
     }
+
 }

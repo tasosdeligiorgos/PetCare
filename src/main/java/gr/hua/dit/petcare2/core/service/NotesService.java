@@ -51,6 +51,7 @@ public class NotesService {
     }
 
     // Όλες οι σημειώσεις για ένα pet (π.χ. ιστορικό υγείας)
+    @Transactional(readOnly = true)
     public List<Notes> getNotesForPet(Long petId) {
 
         Pet pet = petRepository.findById(petId)

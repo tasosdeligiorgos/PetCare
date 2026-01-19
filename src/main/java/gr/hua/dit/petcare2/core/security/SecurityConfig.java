@@ -44,33 +44,30 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+
                         .requestMatchers("/api/auth/**").permitAll()
 
-                        // Pets
-                        .requestMatchers(HttpMethod.GET, "/api/pets/**", "/api/owners/*/pets")
-                        .hasAnyRole("OWNER", "VET")
-                        .requestMatchers(HttpMethod.POST, "/api/owners/*/pets")
-                        .hasRole("OWNER")
-                        .requestMatchers(HttpMethod.PUT, "/api/pets/**")
-                        .hasRole("OWNER")
-                        .requestMatchers(HttpMethod.DELETE, "/api/pets/**")
-                        .hasRole("OWNER")
+                        // Persons (λίστες vets/owners)
+                        .requestMatchers(HttpMethod.GET, "/api/persons/**").hasAnyRole("OWNER", "VET")
 
-                        // Visits
-                        .requestMatchers(HttpMethod.GET, "/api/pets/*/visits", "/api/owners/*/visits")
-                        .hasAnyRole("OWNER", "VET")
-                        .requestMatchers(HttpMethod.POST, "/api/pets/*/visits")
-                        .hasRole("OWNER")
-                        .requestMatchers(HttpMethod.PATCH, "/api/visits/*/status")
-                        .hasRole("VET")
+                        // ================= PETS =================
+                        // GET/POST /api/pets/owners/{ownerId}
+                        .requestMatchers(HttpMethod.GET,  "/api/pets/owners/*").hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.POST, "/api/pets/owners/*").hasRole("OWNER")
 
-                        // Notes
-                        .requestMatchers(HttpMethod.GET, "/api/pets/*/notes")
-                        .hasAnyRole("OWNER", "VET")
-                        .requestMatchers(HttpMethod.POST, "/api/pets/*/notes")
-                        .hasRole("VET")
+                        // GET/PUT/DELETE /api/pets/{petId}
+                        .requestMatchers(HttpMethod.GET,    "/api/pets/*").hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.PUT,    "/api/pets/*").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/pets/*").hasRole("OWNER")
 
-                        //.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        // ================= VISITS =================
+                        .requestMatchers(HttpMethod.GET,  "/api/pets/*/visits", "/api/owners/*/visits").hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.POST, "/api/pets/*/visits").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.PATCH,"/api/visits/*/status").hasRole("VET")
+
+                        // ================= NOTES =================
+                        .requestMatchers(HttpMethod.GET,  "/api/pets/*/notes").hasAnyRole("OWNER", "VET")
+                        .requestMatchers(HttpMethod.POST, "/api/pets/*/notes").hasRole("VET")
 
                         .anyRequest().authenticated()
                 )
@@ -91,14 +88,7 @@ public class SecurityConfig {
                         .requestMatchers("/login", "/register").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
-
-                        .requestMatchers(
-                                "/v3/api-docs",
-                                "/v3/api-docs/**",
-                                "/swagger-ui/**",
-                                "/swagger-ui.html",
-                                "/swagger-ui/index.html"
-                        ).permitAll()
+                        .requestMatchers("/v3/api-docs","/v3/api-docs/**","/swagger-ui/**","/swagger-ui.html","/swagger-ui/index.html").permitAll()
 
                         // OWNER UI
                         .requestMatchers("/ui/owner/**").hasRole("OWNER")
@@ -108,25 +98,34 @@ public class SecurityConfig {
                         .requestMatchers("/ui/vet/**").hasRole("VET")
                         .requestMatchers("/ui/vets/**").hasRole("VET")
 
-                        //External Service (μόνο VET)
+                        // External Service (μόνο VET)
                         .requestMatchers("/ui/external/**").hasRole("VET")
 
                         // Notes: OWNER + VET
-                        .requestMatchers("/ui/pets/*/notes/**")
-                        .hasAnyRole("OWNER", "VET")
+                        .requestMatchers("/ui/pets/*/notes/**").hasAnyRole("OWNER", "VET")
 
                         // Visits booking: μόνο OWNER
-                        .requestMatchers("/ui/pets/*/visits/**")
-                        .hasRole("OWNER")
+                        .requestMatchers("/ui/pets/*/visits/**").hasRole("OWNER")
 
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/ui", true).permitAll()
+                        .defaultSuccessUrl("/ui", true)
+                        .permitAll()
                 )
-                .logout(logout ->
-                        logout.logoutSuccessUrl("/login?logout")
+
+                .sessionManagement(sm -> sm
+                        .invalidSessionUrl("/login?expired")
+                )
+
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID")
                 );
 
         // H2 console
@@ -135,6 +134,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
     // ================= Beans =================
     @Bean

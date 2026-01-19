@@ -20,7 +20,7 @@ spring:
   h2:
     console:
       enabled: true
-      path: /h2-console   # πρόσεξε: όχι /h2-consoles
+      path: /h2-console
 
 security:
   jwt:
