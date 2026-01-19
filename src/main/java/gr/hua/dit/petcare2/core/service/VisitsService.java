@@ -42,7 +42,7 @@ public class VisitsService {
 
 
 
-        //Δεν μπορεις να κλεισεις ραντεβου για με Owner για vet.....
+        //Δεν μπορεις να κλεισεις ραντεβου για με Owner για vet
         if (!vet.getPersonType().equals(PersonType.VET)) {
             throw new RuntimeException("Selected person is not a vet");
         }

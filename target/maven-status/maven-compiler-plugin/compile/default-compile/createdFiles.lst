@@ -24,7 +24,6 @@ gr\hua\dit\petcare2\core\repository\NotesRepository.class
 gr\hua\dit\petcare2\core\repository\PetRepository.class
 gr\hua\dit\petcare2\core\service\ExternalInfoService.class
 gr\hua\dit\petcare2\web\ui\HomeController.class
-gr\hua\dit\petcare2\web\TestController.class
 gr\hua\dit\petcare2\core\repository\VisitsRepository.class
 gr\hua\dit\petcare2\core\config\DataInitializer.class
 gr\hua\dit\petcare2\core\package-info.class

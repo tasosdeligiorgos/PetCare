@@ -40,7 +40,7 @@ public class VisitsRestController {
         return visitsService.updateStatus(visitId, req.status);
     }
 
-    // (BONUS αλλά πολύ χρήσιμο) GET /api/owners/{ownerId}/visits
+    // GET /api/owners/{ownerId}/visits
     @GetMapping("/owners/{ownerId}/visits")
     public List<Visits> listForOwner(@PathVariable Long ownerId) {
         return visitsService.getVisitsForOwner(ownerId);

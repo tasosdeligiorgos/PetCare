@@ -1,21 +1,22 @@
 package gr.hua.dit.petcare2.core.config;
 
-import gr.hua.dit.petcare2.core.model.Person;
-import gr.hua.dit.petcare2.core.model.PersonType;
-import gr.hua.dit.petcare2.core.model.Pet;
+import gr.hua.dit.petcare2.core.model.*;
 import gr.hua.dit.petcare2.core.repository.PersonRepository;
 import gr.hua.dit.petcare2.core.repository.PetRepository;
+import gr.hua.dit.petcare2.core.repository.VisitsRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.time.LocalDateTime;
 
 @Configuration
 public class DataInitializer {
 
     @Bean
     CommandLineRunner initUsers(PersonRepository personRepository,
-                                PasswordEncoder passwordEncoder, PetRepository petRepository) {
+                                PasswordEncoder passwordEncoder, PetRepository petRepository, VisitsRepository visitsRepository) {
         return args -> {
 
             if (personRepository.count() > 0) return;
@@ -54,12 +55,37 @@ public class DataInitializer {
             pet.setOwner(owner);
             pet.setActive(true);
 
+            Pet pet2 = new Pet();
+            pet2.setName("Bob");
+            pet2.setSpecies("Cat");
+            pet2.setBreed("Agkuras");
+            pet2.setAge(2);
+            pet2.setOwner(owner);
+            pet2.setActive(true);
+
+            Visits visit = new Visits();
+            visit.setPet(pet);
+            visit.setVet(vet);
+            visit.setDescription("Annual check-up");
+
+            visit.setStartTime(LocalDateTime.now().plusDays(20).withHour(10).withMinute(0).withSecond(0).withNano(0));
+
+            visit.setStatus(VisitStatus.PENDING);
+
             petRepository.save(pet);
+            petRepository.save(pet2);
+            visitsRepository.save(visit);
+
+
+
 
             System.out.println("Default users created:");
             System.out.println("OWNER -> owner1 / 1234");
             System.out.println("VET   -> vet1 / 1234");
             System.out.println("Pet created for owner1: Buddy");
+            System.out.println("Pet created for owner1: Bob");
+            System.out.println("Appointment created for Buddy");
+
 
         };
     }

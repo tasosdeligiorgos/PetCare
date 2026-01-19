@@ -60,7 +60,7 @@ public class NotesService {
         return notesRepository.findByPetOrderByIdDesc(pet);
     }
 
-    // Όλες οι σημειώσεις που έχει γράψει ένας vet (προαιρετικό)
+    // Όλες οι σημειώσεις που έχει γράψει ένας vet
     public List<Notes> getNotesForVet(Long vetId) {
 
         Person vet = personRepository.findById(vetId)
