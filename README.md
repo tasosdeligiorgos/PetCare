@@ -10,7 +10,7 @@
 ---
 
 ## Τεχνολογίες
-- Java 17
+- Java 21
 - Spring Boot
 - Spring MVC
 - Spring Security
