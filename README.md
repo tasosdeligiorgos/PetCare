@@ -1,98 +1,152 @@
-# PetCare – Veterinary Management Web Application
+# PetCare
 
-## Περιγραφή
-Η εφαρμογή **PetCare** είναι μια web εφαρμογή διαχείρισης κτηνιατρικών υπηρεσιών, η οποία επιτρέπει:
-- σε **Owners** να διαχειρίζονται τα κατοικίδιά τους και τα ραντεβού τους
-- σε **Vets** να διαχειρίζονται τα ραντεβού τους και να προσθέτουν ιατρικές σημειώσεις (notes) για κάθε pet
+## Overview
 
-Η εφαρμογή υλοποιήθηκε στο πλαίσιο ακαδημαϊκής εργασίας και ακολουθεί αρχιτεκτονική MVC με Spring Boot.
+PetCare is a veterinary management web application developed
+as a university group project for the Distributed Systems
+course at Harokopio University of Athens.
 
----
+The application provides a platform for pet owners and
+veterinarians to manage pets, veterinary appointments
+and medical notes.
 
-## Τεχνολογίες
-- Java 21
-- Spring Boot
-- Spring MVC
-- Spring Security
-- Spring Data JPA (Hibernate)
-- Thymeleaf
-- H2 Database (in‑memory)
-- HTML / CSS (custom UI)
-- Maven
+## Features
 
----
+### Pet Owners
 
-## Ρόλοι Χρηστών
+- User registration and authentication
+- Personal dashboard
+- Pet registration and management
+- Veterinary appointment booking
+- Viewing medical notes
 
-### OWNER
-- Login στο σύστημα
-- Προβολή dashboard
-- Προσθήκη / προβολή pets
-- Κλείσιμο ραντεβού για pet
-- Προβολή notes που έχουν καταχωρηθεί από vet
+### Veterinarians
 
-### VET
-- Login στο σύστημα
-- Προβολή dashboard
-- Προβολή όλων των ραντεβού
-- Προβολή σημερινών ραντεβού
-- Προσθήκη ιατρικών σημειώσεων (notes) σε pet
-- Πρόσβαση σε external service
+- User authentication
+- Appointment management
+- Viewing scheduled appointments
+- Adding medical notes for pets
+- Access to an external API service
 
----
+## Technologies
 
-## Authentication & Security
-- Authentication μέσω **Spring Security**
-- Role-based access (OWNER / VET)
-- Πρόσβαση στα resources γίνεται με έλεγχο ρόλου και ownership
-- CSRF protection ενεργοποιημένο
+| Technology | Purpose |
+| --- | --- |
+| Java 21 | Programming language |
+| Spring Boot 4 | Application framework |
+| Spring MVC | Web application architecture |
+| Spring Security | Authentication and authorization |
+| Spring Data JPA | Database access |
+| Hibernate | Object-relational mapping |
+| H2 Database | Local database |
+| Thymeleaf | Server-side templates |
+| HTML and CSS | User interface |
+| Swagger / OpenAPI | REST API documentation |
+| Maven | Build and dependency management |
+| Git and GitHub | Version control |
 
----
+## Architecture
 
-## Βασικές Λειτουργίες
+The application follows a layered architecture based
+on the Model-View-Controller (MVC) pattern.
 
-### Pets
-- Κάθε Owner μπορεί να έχει πολλά pets
-- Soft delete (active = false)
-- Κάθε pet συνδέεται με owner
+- Model: Application entities and domain objects
+- Repository: Database access
+- Service: Business logic
+- Controller: HTTP request handling
+- View: Thymeleaf templates and HTML/CSS
+- Security: Authentication and role-based access
 
-### Visits
-- Owner μπορεί να κλείσει ραντεβού για pet
-- Vet βλέπει όλα τα ραντεβού του
-- Υποστήριξη αλλαγής status (π.χ. SCHEDULED, COMPLETED)
+## Getting Started
 
-### Notes
-- Κάθε note:
-    - ανήκει σε **ένα pet**
-    - γράφεται από **vet**
-- Μόνο vet μπορεί να προσθέτει notes
-- Owner μπορεί μόνο να τα δει
-- Notes εμφανίζονται από το UI του vet (μέσα από visit → pet)
+### Prerequisites
 
----
+- Java Development Kit (JDK) 21
+- Git
 
-## External Service
-- Διαθέσιμο **μόνο για VET**
-- Πρόσβαση μέσω navigation bar
-- Χρησιμοποιείται ως παράδειγμα κατανάλωσης εξωτερικού API
+The Maven Wrapper is included in the repository.
+A separate Maven installation is not required.
 
----
+### Clone the repository
 
-## Default Users (DataInitializer)
+```bash
+git clone https://github.com/tasosdeligiorgos/PetCare.git
+cd PetCare
+```
 
-Κατά την εκκίνηση της εφαρμογής δημιουργούνται αυτόματα:
+### Build and test
 
-| Ρόλος | Username | Password |
-|------|----------|----------|
-| OWNER | owner1 | (defined in DataInitializer) |
-| VET | vet1 | (defined in DataInitializer) |
+Windows:
 
-> Οι κωδικοί είναι για δοκιμαστικούς σκοπούς.
+```powershell
+.\mvnw.cmd clean verify
+```
 
----
+Linux / macOS:
 
-## Εκτέλεση Εφαρμογής
+```bash
+./mvnw clean verify
+```
 
-1. Clone το repository
-2. Άνοιξε το project σε IDE (π.χ. IntelliJ IDEA)
-3. Τρέξε το: "localhost:8080"
+### Run the application
+
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Linux / macOS:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Open the application in your browser:
+
+http://localhost:8080
+
+## API Documentation
+
+Swagger UI:
+
+http://localhost:8080/swagger-ui/index.html
+
+## Demo Accounts
+
+The application automatically initializes demonstration
+accounts and sample data when the database is empty.
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Pet Owner | owner1 | 1234 |
+| Veterinarian | vet1 | 1234 |
+
+These accounts are intended exclusively for local
+development and demonstration purposes.
+
+## Database
+
+The application uses a local file-based H2 database.
+
+Database files are generated automatically and are
+excluded from version control.
+
+The current Hibernate configuration recreates the
+database schema during application startup.
+
+## Academic Context
+
+- University: Harokopio University of Athens
+- Department: Informatics and Telematics
+- Course: Distributed Systems
+- Project type: Academic group project
+
+## Limitations
+
+This application was developed for educational purposes.
+
+It is not intended for production use.
+The current security configuration, database settings
+and demonstration credentials are designed for local
+development and testing.
