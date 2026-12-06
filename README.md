@@ -74,6 +74,50 @@ git clone https://github.com/tasosdeligiorgos/PetCare.git
 cd PetCare
 ```
 
+
+### Environment Configuration
+
+Sensitive configuration values are stored outside
+the version-controlled source code.
+
+Create a local `.env` file using `.env.example`
+as a template.
+
+| Variable | Description |
+| --- | --- |
+| DB_USERNAME | Local database username |
+| DB_PASSWORD | Local database password |
+| JWT_SECRET | JWT signing secret |
+
+Generate a strong random database password and
+a JWT secret of at least 32 bytes.
+
+For example, if OpenSSL is installed:
+
+```bash
+openssl rand -hex 32
+```
+
+Run the command separately for each secret and
+store the generated values in your local `.env` file.
+
+The `.env` file is excluded from Git.
+Never commit real credentials or secret keys.
+
+Spring Boot loads the local configuration automatically.
+Environment variables may also be supplied directly.
+
+The external Cat Fact API does not require an API key.
+
+Automated tests use an isolated in-memory database
+and a randomly generated test signing key.
+Tests do not require a local `.env` file.
+
+The application binds to localhost and is intended
+for local development and demonstration only.
+
+
+
 ### Build and test
 
 Windows:
